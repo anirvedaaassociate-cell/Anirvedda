@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #0f4a43;
+  --color-primary-dark: #0a3630;
+  --color-gold: #cfa873;
+  --color-gold-light: #e0c399;
+  --color-sage: #9ab3b0;
+  --color-muted-green: #648a86;
+  --color-cream: #e9d8c0;
+  --color-light-sage: #dde4e2;
+  --color-secondary-green: #3b6b65;
+  --color-ivory: #faf7f2;
+  --color-ink: #1a2422;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-sans: var(--font-manrope), "Manrope", sans-serif;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
+  --color-sage: var(--color-sage);
+  --color-muted-green: var(--color-muted-green);
+  --color-cream: var(--color-cream);
+  --color-light-sage: var(--color-light-sage);
+  --color-secondary-green: var(--color-secondary-green);
+  --color-ivory: var(--color-ivory);
+  --color-ink: var(--color-ink);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-primary-dark);
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .container-page {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+@keyframes fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-fill-x {
+  transform-origin: left;
+  animation: fill-x 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes grow-bar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-grow {
+  transform-origin: bottom;
+  animation: grow-bar 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-surface {
+  background-color: var(--color-primary-dark);
+  background-image:
+    radial-gradient(80% 90% at 80% 15%, rgba(59, 107, 101, 0.42) 0%, rgba(15, 74, 67, 0.22) 45%, transparent 75%),
+    radial-gradient(55% 65% at 8% 95%, rgba(207, 168, 115, 0.1) 0%, transparent 65%);
+}
+
+.arch-lines {
+  background-image:
+    linear-gradient(to right, rgba(233, 216, 192, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(233, 216, 192, 0.055) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 85% 80% at 65% 45%, #000 30%, transparent 80%);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
